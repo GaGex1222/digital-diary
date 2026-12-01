@@ -27,6 +27,11 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* accessibility menu + skip link + statement link (a11y-kit) */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/a11y.js" data-site="My Diary" data-lang="en" />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
