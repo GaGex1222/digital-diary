@@ -94,12 +94,12 @@ function Heatmap({ entries, selectedDate, onDayClick }: {
           {year} · {entries.length} {entries.length === 1 ? "entry" : "entries"}
         </span>
       </div>
-      <div className="overflow-x-auto pb-1">
+      <div className="overflow-x-auto pb-1" tabIndex={0} role="region" aria-label="Year of entries, day by day">
         <div className="inline-block">
           <div className="flex mb-1">
             {weeks.map((_, wi) => {
               const lbl = monthLabels.find((l) => l.weekIdx === wi);
-              return <div key={wi} style={{ width: 14, marginRight: 2 }} className="text-[9px] text-stone-400 overflow-visible whitespace-nowrap">{lbl ? lbl.label : ""}</div>;
+              return <div key={wi} style={{ width: 14, marginRight: 2 }} className="text-[9px] text-stone-500 overflow-visible whitespace-nowrap">{lbl ? lbl.label : ""}</div>;
             })}
           </div>
           <div className="flex gap-[2px]">
@@ -121,9 +121,9 @@ function Heatmap({ entries, selectedDate, onDayClick }: {
             ))}
           </div>
           <div className="flex items-center gap-1.5 mt-2 justify-end">
-            <span className="text-[9px] text-stone-400">Less</span>
+            <span className="text-[9px] text-stone-500">Less</span>
             {["bg-stone-200","bg-green-300","bg-green-400","bg-green-500"].map((c) => <div key={c} className={`w-[10px] h-[10px] rounded-[2px] ${c}`} />)}
-            <span className="text-[9px] text-stone-400">More</span>
+            <span className="text-[9px] text-stone-500">More</span>
           </div>
         </div>
       </div>
@@ -148,12 +148,12 @@ function MonthCalendar({ year, month, entries, selectedDate, onDayClick, onPrevM
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <button onClick={onPrevMonth} className="w-7 h-7 flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-md transition text-lg leading-none">‹</button>
+        <button onClick={onPrevMonth} className="w-7 h-7 flex items-center justify-center text-stone-500 hover:text-stone-700 hover:bg-stone-100 rounded-md transition text-lg leading-none">‹</button>
         <span className="text-sm font-medium text-stone-700">{MONTHS[month]} {year}</span>
-        <button onClick={onNextMonth} className="w-7 h-7 flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-md transition text-lg leading-none">›</button>
+        <button onClick={onNextMonth} className="w-7 h-7 flex items-center justify-center text-stone-500 hover:text-stone-700 hover:bg-stone-100 rounded-md transition text-lg leading-none">›</button>
       </div>
       <div className="grid grid-cols-7 mb-1">
-        {DAYS.map((d) => <div key={d} className="text-center text-[10px] text-stone-400 font-medium py-1">{d}</div>)}
+        {DAYS.map((d) => <div key={d} className="text-center text-[10px] text-stone-500 font-medium py-1">{d}</div>)}
       </div>
       <div className="grid grid-cols-7 gap-y-1">
         {cells.map((dateStr, i) => {
@@ -496,9 +496,9 @@ export default function Home() {
       <div className="max-w-2xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-semibold mb-1 tracking-tight">My Diary</h1>
         <div className="flex items-center gap-2 mb-8">
-          <p className="text-stone-400 text-sm">A quiet place for your thoughts.</p>
+          <p className="text-stone-500 text-sm">A quiet place for your thoughts.</p>
           {driveUser && (
-            <span className="ml-auto flex items-center gap-1.5 text-xs text-stone-400 bg-white border border-stone-200 rounded-full px-3 py-1">
+            <span className="ml-auto flex items-center gap-1.5 text-xs text-stone-500 bg-white border border-stone-200 rounded-full px-3 py-1">
               <svg className="w-3 h-3" viewBox="0 0 87.3 78" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 51H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/>
                 <path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 46.5C.4 47.9 0 49.45 0 51h27.5z" fill="#00AC47"/>
@@ -514,7 +514,7 @@ export default function Home() {
 
         {/* Heatmap */}
         <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm mb-5">
-          {loading ? <div className="h-24 flex items-center justify-center text-stone-300 text-sm">Loading…</div>
+          {loading ? <div className="h-24 flex items-center justify-center text-stone-500 text-sm">Loading…</div>
             : <Heatmap entries={entries} selectedDate={selectedDate} onDayClick={handleDayClick} />}
         </div>
 
@@ -529,7 +529,7 @@ export default function Home() {
           <div className="flex items-start justify-between mb-4">
             <div>
               <p className="font-medium text-stone-800">{formatSelectedDate(selectedDate)}</p>
-              <p className="text-xs text-stone-400 mt-0.5">{isToday ? "Today · " : ""}{currentEntryId ? "Edit entry" : "No entry yet"}</p>
+              <p className="text-xs text-stone-500 mt-0.5">{isToday ? "Today · " : ""}{currentEntryId ? "Edit entry" : "No entry yet"}</p>
             </div>
             {currentEntryId && (
               <button onClick={handleDelete} className="text-xs text-red-400 hover:text-red-600 transition shrink-0">Delete</button>
@@ -537,7 +537,7 @@ export default function Home() {
           </div>
 
           {loadingEntry ? (
-            <div className="py-8 text-center text-stone-300 text-sm">Loading…</div>
+            <div className="py-8 text-center text-stone-500 text-sm">Loading…</div>
           ) : (
             <form onSubmit={handleSubmit}>
               <input type="text" placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} required
@@ -608,10 +608,10 @@ export default function Home() {
                 onDrop={handleDrop}
               >
                 <span className="text-2xl">📎</span>
-                <span className="text-sm text-stone-400">
+                <span className="text-sm text-stone-500">
                   {dragOver ? "Drop to upload" : "Drop photos / videos here"}
                 </span>
-                <span className="text-xs text-stone-300">or click to browse</span>
+                <span className="text-xs text-stone-500">or click to browse</span>
                 <input type="file" accept="image/*,video/*" multiple onChange={handleMediaChange} className="hidden" disabled={compressing} />
               </label>
 
@@ -627,10 +627,10 @@ export default function Home() {
         {/* All notes */}
         {!loading && allNotes.length > 0 && (
           <div className="mt-10">
-            <h2 className="text-xs font-medium text-stone-400 uppercase tracking-widest mb-4">
+            <h2 className="text-xs font-medium text-stone-500 uppercase tracking-widest mb-4">
               All entries · {allNotes.length}
               {Object.values(entrySizeMap).reduce((a, b) => a + b.bytes, 0) > 0 && (
-                <span className="ml-2 font-normal normal-case tracking-normal text-stone-300">
+                <span className="ml-2 font-normal normal-case tracking-normal text-stone-500">
                   · {formatBytes(Object.values(entrySizeMap).reduce((a, b) => a + b.bytes, 0))} stored
                 </span>
               )}
@@ -646,13 +646,13 @@ export default function Home() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-4 mb-2">
                           <span className="font-medium text-stone-800 group-hover:text-stone-900 truncate">{note.title}</span>
-                          <span className="text-xs text-stone-400 shrink-0">
+                          <span className="text-xs text-stone-500 shrink-0">
                             {toLocalDate(note.entry_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                           </span>
                         </div>
                         <p className="text-sm text-stone-500 line-clamp-2 whitespace-pre-wrap">{note.content}</p>
                         {sizeInfo && sizeInfo.count > 0 && (
-                          <p className="text-xs text-stone-400 mt-1.5">
+                          <p className="text-xs text-stone-500 mt-1.5">
                             {sizeInfo.count} {sizeInfo.count === 1 ? "file" : "files"} · {formatBytes(sizeInfo.bytes)}
                           </p>
                         )}

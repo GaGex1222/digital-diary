@@ -60,7 +60,7 @@ export default function EntryPage() {
   if (loading) {
     return (
       <main className="min-h-screen bg-stone-50 flex items-center justify-center">
-        <p className="text-stone-300 text-sm">Loading…</p>
+        <p className="text-stone-500 text-sm">Loading…</p>
       </main>
     );
   }
@@ -68,7 +68,7 @@ export default function EntryPage() {
   if (notFound) {
     return (
       <main className="min-h-screen bg-stone-50 flex flex-col items-center justify-center gap-4">
-        <p className="text-stone-400 text-sm">No entry for this date.</p>
+        <p className="text-stone-500 text-sm">No entry for this date.</p>
         <button onClick={() => router.back()} className="text-sm text-stone-500 hover:text-stone-800 transition">
           ← Go back
         </button>
@@ -81,12 +81,12 @@ export default function EntryPage() {
       <div className="max-w-2xl mx-auto px-4 py-12">
         <button
           onClick={() => router.back()}
-          className="text-sm text-stone-400 hover:text-stone-700 transition mb-10 inline-block"
+          className="text-sm text-stone-500 hover:text-stone-700 transition mb-10 inline-block"
         >
           ← Back
         </button>
 
-        <p className="text-xs text-stone-400 mb-2 uppercase tracking-widest">{formatDate(date)}</p>
+        <p className="text-xs text-stone-500 mb-2 uppercase tracking-widest">{formatDate(date)}</p>
         <h1 className="text-3xl font-semibold tracking-tight text-stone-800 mb-8">{title}</h1>
 
         {media.length > 0 && (

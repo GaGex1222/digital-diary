@@ -15,6 +15,8 @@
   var ZOOM = [1, 1.1, 1.2, 1.35, 1.5];
   var d = document, H = d.documentElement;
   var me = d.currentScript || d.querySelector('script[src*="a11y.js"]');
+  /* Sites with a strict CSP pass a nonce on the script tag; reuse it for the kit's own styles. */
+  var NONCE = me ? (me.nonce || me.getAttribute("nonce") || "") : "";
   var ds = (me && me.dataset) || {};
   var cfg = window.A11Y_CONFIG || {};
   function opt(k, def) { return cfg[k] != null ? cfg[k] : ds[k] != null ? ds[k] : def; }
@@ -90,6 +92,7 @@
   ].join("\n");
   var st = d.createElement("style");
   st.id = "a11y-kit-page";
+  if (NONCE) st.setAttribute("nonce", NONCE);
   st.textContent = PAGE_CSS;
   (d.head || H).appendChild(st);
 
@@ -241,7 +244,7 @@
       items += '<li><button type="button" class="opt" data-k="' + OPTS[i] + '" aria-pressed="false">' + svg(OPTS[i], 22) + "<span>" + T[OPTS[i]] + "</span></button></li>";
     }
     sh.innerHTML =
-      "<style>" + UI_CSS + "</style>" +
+      "<style" + (NONCE ? ' nonce="' + NONCE + '"' : "") + ">" + UI_CSS + "</style>" +
       '<div class="ui" role="region" aria-label="' + T.region + '" lang="' + (EN ? "en" : "he") + '">' +
       '<button type="button" class="fab" aria-label="' + T.menu + '" aria-expanded="false" aria-controls="a11y-panel">' + svg("person", 26) + "</button>" +
       '<div class="panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>' +
@@ -319,13 +322,38 @@
     a.textContent = T.statement;
     a.className = "a11y-footer-link";
     a.setAttribute("style", "display:inline-block;margin:8px 12px;font-size:14px;text-decoration:underline;color:inherit");
-    if (f) { f.appendChild(a); return; }
+    if (f) { f.appendChild(a); readable(a); setTimeout(function () { readable(a); }, 1500); return; }
     var p = d.createElement("div");
     p.className = "a11y-footer-bar";
     p.setAttribute("style", "text-align:center;padding:10px 12px 14px;font:14px/1.4 Arial,sans-serif;background:#fff;color:#111");
     a.style.color = "#111";
     p.appendChild(a);
     d.body.insertBefore(p, root);
+  }
+
+  /* The footer link inherits the footer colour; make sure it stays readable on the footer's background. */
+  function rgb(c) {
+    var m = (c || "").match(/[\d.]+/g);
+    return m ? [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1] : null;
+  }
+  function lum(c) {
+    var v = [c[0], c[1], c[2]].map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function readable(el) {
+    try {
+      var bg = null, n = el.parentElement;
+      while (n && n.nodeType === 1) {
+        var b = rgb(getComputedStyle(n).backgroundColor);
+        if (b && b[3] > 0.5) { bg = b; break; }
+        n = n.parentElement;
+      }
+      bg = bg || [255, 255, 255, 1];
+      el.style.color = "";
+      var fg = rgb(getComputedStyle(el).color), L1 = lum(fg), L2 = lum(bg);
+      var ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+      if (ratio < 4.5) el.style.color = L2 > 0.18 ? "#111111" : "#ffffff";
+    } catch (e) {}
   }
 
   function size(dir) {
